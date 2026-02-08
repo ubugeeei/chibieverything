@@ -1,0 +1,35 @@
+[tools]
+rust = "stable"
+node = "24"
+
+[env]
+RUST_BACKTRACE = "1"
+
+[tasks.setup]
+description = "Setup development environment"
+run = """
+rustup target add riscv32i-unknown-none-elf
+pnpm install
+"""
+
+[tasks.build]
+description = "Build all"
+run = """
+cargo build --workspace --exclude chibios
+cargo build -p chibios --target riscv32i-unknown-none-elf
+pnpm --filter chibivue run build
+"""
+
+[tasks.test]
+description = "Run all tests"
+run = """
+cargo test --workspace --exclude chibios
+"""
+
+[tasks.lint]
+description = "Lint all"
+run = """
+cargo fmt --all --check
+cargo clippy --workspace --exclude chibios -- -D warnings
+pnpm lint
+"""

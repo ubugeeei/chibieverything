@@ -1,0 +1,2 @@
+[target.riscv32i-unknown-none-elf]
+rustflags = ["-C", "link-arg=-Tcrates/chibios/linker.ld"]

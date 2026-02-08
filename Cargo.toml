@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/chibicommon",
+    "crates/chibiriscv",
+    "crates/chibios",
+    "crates/chibicc",
+    "crates/chibijs",
+    "crates/chibrowser",
+]
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>chibivue app</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import { createApp, ref, h } from "chibivue";
+
+      const App = {
+        setup() {
+          const count = ref(0);
+          return () =>
+            h(
+              "div",
+              null,
+              h("p", null, `Count: ${count.value}`),
+              h("button", { onClick: () => count.value++ }, "Increment"),
+            );
+        },
+      };
+
+      createApp(App).mount("#app");
+    </script>
+  </body>
+</html>

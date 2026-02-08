@@ -1,0 +1,7 @@
+[package]
+name = "chibiriscv"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+chibicommon = { path = "../chibicommon" }
